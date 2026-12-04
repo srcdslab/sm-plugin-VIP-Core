@@ -662,8 +662,6 @@ int API_GiveClientVIP(Handle hPlugin, int iAdmin, int iClient, int iTime, const 
 			g_hVIPMenu.Display(iClient, MENU_TIME_FOREVER);
 		}
 
-		// A temporary VIP never reaches SQL_Callback_OnVIPClientAdded: notify the modules here,
-		// otherwise VIP_SourcemodFlags only sees it by load order luck (Free VIP without flags, 2026-12-04)
 		CreateForward_OnVIPClientAdded(iClient, iAdmin > 0 ? iAdmin : 0);
 	}
 
