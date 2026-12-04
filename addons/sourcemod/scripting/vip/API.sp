@@ -661,6 +661,8 @@ int API_GiveClientVIP(Handle hPlugin, int iAdmin, int iClient, int iTime, const 
 		{
 			g_hVIPMenu.Display(iClient, MENU_TIME_FOREVER);
 		}
+
+		CreateForward_OnVIPClientAdded(iClient, iAdmin > 0 ? iAdmin : 0);
 	}
 
 	return 0;
