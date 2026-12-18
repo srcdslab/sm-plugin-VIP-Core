@@ -260,7 +260,7 @@ void UTIL_Reply(int iClient, const char[] szMsg, any ...)
 
 	char szMessage[1024];
 	SetGlobalTransTarget(iClient);
-	VFormat(SZF(szMessage), szMsg, 3);
+	VFormat(szMessage, sizeof(szMessage), szMsg, 3);
 	if (iClient)
 	{
 		VIP_PrintToChatClient(iClient, szMessage);
