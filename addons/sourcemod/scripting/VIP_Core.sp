@@ -7,7 +7,7 @@
 #include <clientprefs>
 
 #if !defined VIP_VERSION
-#define VIP_VERSION		"3.1.17 R"
+#define VIP_VERSION		"3.1.18 R"
 #endif
 
 

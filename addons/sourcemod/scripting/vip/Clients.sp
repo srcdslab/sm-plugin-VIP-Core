@@ -24,6 +24,15 @@ public void OnClientPutInServer(int iClient)
 	}
 }
 
+public void OnClientAuthorized(int iClient, const char[] szAuth)
+{
+	// Usually called before OnClientPutInServer, which loads the client in that case
+	if(IsClientInGame(iClient) && !IsFakeClient(iClient) && !IsClientSourceTV(iClient))
+	{
+		Clients_CheckVipAccess(iClient, true, true);
+	}
+}
+
 public void OnClientDisconnect(int iClient)
 {
 	/*	if (g_bIsClientVIP[iClient])
@@ -43,6 +52,12 @@ public void OnClientDisconnect(int iClient)
 
 void Clients_CheckVipAccess(int iClient, bool bNotify = false, bool bForward = false)
 {
+	// Steam gives no account ID yet: OnClientAuthorized will load the client
+	if(!IsFakeClient(iClient) && !IsClientAuthorized(iClient))
+	{
+		return;
+	}
+
 	if(bForward && !CreateForward_OnClientPreLoad(iClient))
 	{
 		return;
